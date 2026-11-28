@@ -33,6 +33,17 @@ The main results are:
 - `CongruentNumberGenocchi.not_congruentNumber_genocchi` — `p k²` is not a congruent number
 - `CongruentNumberGenocchi.not_congruentNumber_prime` — in particular `p` itself is not a congruent number
 
+## `2p` for primes `p ≡ 5 (mod 8)`
+
+[`CongruentNumberTwoP.lean`](CongruentNumberTwoP.lean) formalises the theorem that if `p` is a prime with `p ≡ 5 (mod 8)`, then `2p` (and every `2p k²` for `k ≠ 0`) is not a congruent number. Equivalently, `y² = x³ - (2p k²)² x` has Mordell–Weil rank 0 over `ℚ`. This generalises the `n = 10` case (`p = 5`). The argument is a 2-descent: `±2` are non-residues modulo such a prime, and `2p ≡ 10 (mod 16)`.
+
+The main results are:
+
+- `CongruentNumberTwoP.two_p_descent` — no integers with `c ≠ 0` make both `a² + 2p c²` and `a² - 2p c²` squares
+- `CongruentNumberTwoP.rank_cong_two_p` / `rank_cong_two_p_sq` — rank 0 for `n = 2p` and `n = 2p k²`
+- `CongruentNumberTwoP.not_congruentNumber_two_p` — `2p` is not a congruent number
+- `CongruentNumberTwoP.not_congruentNumber_two_p_sq` — `2p k²` is not a congruent number for `k ≠ 0`
+
 The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
 Credit: Euler's Mules team, Jonathan Stokes.
