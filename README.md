@@ -55,6 +55,20 @@ The main results are:
 - `CongruentNumberPQ.not_congruentNumber_pq` — `pq` is not a congruent number
 - `CongruentNumberPQ.not_congruentNumber_pq_sq` — `pq k²` is not a congruent number for `k ≠ 0`
 
+
+## 17 is not a congruent number
+
+[`CongruentNumberSeventeen.lean`](CongruentNumberSeventeen.lean) formalises the theorem that **17 is not a congruent number**: there is no right triangle with rational sides and area 17. Equivalently, the elliptic curve \(y^2 = x^3 - 289x\) has Mordell–Weil rank 0 over \(\mathbb{Q}\), with rational points \(\{O,\ (0,0),\ (17,0),\ (-17,0)\}\). The same holds for every \(17k^2\) (\(k \neq 0\)).
+
+The argument is a 2-descent in Fermat's style. After the first descent, three residual branches remain. Each reduces to a biquadratic equation \(m^4 + t m^2 n^2 + c^2 n^4 = 17 g^2\) with \(m, n\) coprime; quadratic reciprocity shows that \(m\) and \(n\) are squares modulo 17, which a finite check modulo 17 rules out.
+
+The main results are:
+
+- `CongruentNumberSeventeen.descent17` — no integers with \(c \neq 0\) make both \(a^2+17c^2\) and \(a^2-17c^2\) squares
+- `CongruentNumberSeventeen.rank_cong17` / `rank_cong17_sq` — rank 0 for \(n = 17\) and \(n = 17k^2\)
+- `CongruentNumberSeventeen.not_congruentNumber_17` — 17 is not a congruent number
+- `CongruentNumberSeventeen.not_congruentNumber_17_mul_sq` — \(17k^2\) is not a congruent number for \(k \neq 0\)
+
 The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
 Credit: Euler's Mules team, Jonathan Stokes.
