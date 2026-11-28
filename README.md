@@ -1,6 +1,10 @@
-# 10 is not a congruent number
+# Congruent numbers
 
-Lean 4 formalisation of the classical theorem that **10 is not a congruent number**: there is no right triangle with rational sides and area 10. Equivalently, the elliptic curve \(y^2 = x^3 - 100x\) has Mordell–Weil rank 0 over \(\mathbb{Q}\), with rational points \(\{O,\ (0,0),\ (10,0),\ (-10,0)\}\). The same holds for every \(10k^2\) (\(k \neq 0\)).
+Lean 4 formalisations of classical theorems that certain integers are **not congruent numbers**.
+
+## 10 is not a congruent number
+
+Formalisation of the theorem that **10 is not a congruent number**: there is no right triangle with rational sides and area 10. Equivalently, the elliptic curve \(y^2 = x^3 - 100x\) has Mordell–Weil rank 0 over \(\mathbb{Q}\), with rational points \(\{O,\ (0,0),\ (10,0),\ (-10,0)\}\). The same holds for every \(10k^2\) (\(k \neq 0\)).
 
 The argument is a 2-descent in Fermat's style. If \(a^2 \pm 10c^2\) are both squares and \(c \neq 0\), one obtains a primitive Pythagorean triple with \(PQ = 5c^2\). Writing \(P = r^2-s^2\) and \(Q = 2rs\), the pairwise coprime factors \(r\), \(s\), \(r-s\) and \(r+s\) have product \(10\cdot\square\). Of the eight ways to place the factors 2 and 5, six are impossible modulo 5 (since \(\pm 2\) are non-residues), one is impossible modulo 8, and the last case produces a strictly smaller solution.
 
@@ -17,6 +21,17 @@ The main results in [`CongruentNumberTen.lean`](CongruentNumberTen.lean) are:
 - `CongruentNumberTen.points_cong_ten` / `rank_cong_ten` — full rational point list and rank 0 for \(y^2 = x^3-100x\)
 - `CongruentNumberTen.not_congruentNumber_10` — 10 is not a congruent number
 - `CongruentNumberTen.not_congruentNumber_10_mul_sq` — \(10k^2\) is not a congruent number for \(k \neq 0\)
+
+## Genocchi (1855): primes `p ≡ 3 (mod 8)`
+
+[`CongruentNumberGenocchi.lean`](CongruentNumberGenocchi.lean) formalises Genocchi's theorem: if `p` is a prime with `p ≡ 3 (mod 8)`, then `p` (and every `p k²` for `k ≠ 0`) is not a congruent number. Equivalently, `y² = x³ - p² k⁴ x` has Mordell–Weil rank 0 over `ℚ`. The argument is again a 2-descent, using that `-1` and `2` are quadratic non-residues modulo such a prime.
+
+The main results are:
+
+- `CongruentNumberGenocchi.genocchi_descent` — no integers with `c ≠ 0` make both `a² + p c²` and `a² - p c²` squares
+- `CongruentNumberGenocchi.rank_cong_genocchi` — rank 0 for `n = p k²`
+- `CongruentNumberGenocchi.not_congruentNumber_genocchi` — `p k²` is not a congruent number
+- `CongruentNumberGenocchi.not_congruentNumber_prime` — in particular `p` itself is not a congruent number
 
 The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
