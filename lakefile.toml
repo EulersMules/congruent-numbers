@@ -1,0 +1,18 @@
+name = "congruent_numbers"
+defaultTargets = ["CongruentNumbers"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Statements are imported from google-deepmind/formal-conjectures at a fixed
+# commit, matching Lean v4.33.1 and Mathlib v4.33.1.
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "f606af160664c5a10952e9a957b100a1cd45bbeb"
+
+[[lean_lib]]
+name = "CongruentNumbers"
+srcDir = "."
+roots = ["CongruentNumberTen"]

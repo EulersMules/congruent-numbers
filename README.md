@@ -1,0 +1,23 @@
+# 10 is not a congruent number
+
+Lean 4 formalisation of the classical theorem that **10 is not a congruent number**: there is no right triangle with rational sides and area 10. Equivalently, the elliptic curve \(y^2 = x^3 - 100x\) has Mordell–Weil rank 0 over \(\mathbb{Q}\), with rational points \(\{O,\ (0,0),\ (10,0),\ (-10,0)\}\). The same holds for every \(10k^2\) (\(k \neq 0\)).
+
+The argument is a 2-descent in Fermat's style. If \(a^2 \pm 10c^2\) are both squares and \(c \neq 0\), one obtains a primitive Pythagorean triple with \(PQ = 5c^2\). Writing \(P = r^2-s^2\) and \(Q = 2rs\), the pairwise coprime factors \(r\), \(s\), \(r-s\) and \(r+s\) have product \(10\cdot\square\). Of the eight ways to place the factors 2 and 5, six are impossible modulo 5 (since \(\pm 2\) are non-residues), one is impossible modulo 8, and the last case produces a strictly smaller solution.
+
+This repository is pinned to Lean v4.33.1, Mathlib v4.33.1, and [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) commit [`f606af16`](https://github.com/google-deepmind/formal-conjectures/commit/f606af160664c5a10952e9a957b100a1cd45bbeb), so the theorems are checked against that repository's definition of `CongruentNumber.congruentNumber`.
+
+```bash
+lake exe cache get
+lake build
+```
+
+The main results in [`CongruentNumberTen.lean`](CongruentNumberTen.lean) are:
+
+- `CongruentNumberTen.ten_descent` — no integers with \(c \neq 0\) make both \(a^2+10c^2\) and \(a^2-10c^2\) squares
+- `CongruentNumberTen.points_cong_ten` / `rank_cong_ten` — full rational point list and rank 0 for \(y^2 = x^3-100x\)
+- `CongruentNumberTen.not_congruentNumber_10` — 10 is not a congruent number
+- `CongruentNumberTen.not_congruentNumber_10_mul_sq` — \(10k^2\) is not a congruent number for \(k \neq 0\)
+
+The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
+
+Credit: Euler's Mules team, Jonathan Stokes.
