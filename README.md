@@ -44,6 +44,17 @@ The main results are:
 - `CongruentNumberTwoP.not_congruentNumber_two_p` — `2p` is not a congruent number
 - `CongruentNumberTwoP.not_congruentNumber_two_p_sq` — `2p k²` is not a congruent number for `k ≠ 0`
 
+## `pq` for distinct primes `p ≡ q ≡ 3 (mod 8)`
+
+[`CongruentNumberPQ.lean`](CongruentNumberPQ.lean) formalises Genocchi's two-prime case: if `p` and `q` are distinct primes with `p ≡ q ≡ 3 (mod 8)`, then `pq` (and every `pq k²` for `k ≠ 0`) is not a congruent number. Equivalently, `y² = x³ - (pq k²)² x` has Mordell–Weil rank 0 over `ℚ`. The argument is a 2-descent: `-1` and `2` are non-residues modulo such primes, `pq ≡ 1` or `9` (mod 16), and quadratic reciprocity rules out the mixed factorizations.
+
+The main results are:
+
+- `CongruentNumberPQ.pq_descent` — no integers with `c ≠ 0` make both `a² + pq c²` and `a² - pq c²` squares
+- `CongruentNumberPQ.rank_cong_pq` / `rank_cong_pq_sq` — rank 0 for `n = pq` and `n = pq k²`
+- `CongruentNumberPQ.not_congruentNumber_pq` — `pq` is not a congruent number
+- `CongruentNumberPQ.not_congruentNumber_pq_sq` — `pq k²` is not a congruent number for `k ≠ 0`
+
 The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
 Credit: Euler's Mules team, Jonathan Stokes.
