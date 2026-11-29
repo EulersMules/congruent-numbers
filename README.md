@@ -93,6 +93,18 @@ The main results are:
 - `CongruentNumberTwoPQThree.not_congruentNumber_two_pq` — `2pq` is not a congruent number
 - `CongruentNumberTwoPQThree.not_congruentNumber_two_pq_sq` — `2pq k²` is not a congruent number for `k ≠ 0`
 
+
+## `2pq` for primes `p ≡ 3 (mod 8)`, `q ≡ 7 (mod 8)` with `(p/q) = -1`
+
+[`CongruentNumberTwoPQThreeSeven.lean`](CongruentNumberTwoPQThreeSeven.lean) formalises the theorem that if `p` and `q` are primes with `p ≡ 3 (mod 8)`, `q ≡ 7 (mod 8)` and `(p/q) = -1`, then `2pq` (and every `2pq k²` for `k ≠ 0`) is not a congruent number. Equivalently, `y² = x³ - (2pq k²)² x` has Mordell–Weil rank 0 over `ℚ`. The complementary condition `(p/q) = 1` is not always non-congruent (e.g. `2·3·23 = 138`). The argument is a 2-descent: here `(2/p) = (-1/p) = (-1/q) = -1`, `(2/q) = 1`, and quadratic reciprocity gives `(q/p) = 1`. Every placement of `p` and `q` dies either modulo `8` or by a Legendre-symbol computation, except `r = α²`, `s = 2pq β²`, which produces a strictly smaller solution.
+
+The main results are:
+
+- `CongruentNumberTwoPQThreeSeven.two_pq_three_seven_descent` — no integers with `c ≠ 0` make both `a² + 2pq c²` and `a² - 2pq c²` squares
+- `CongruentNumberTwoPQThreeSeven.rank_cong_two_pq_three_seven` / `rank_cong_two_pq_three_seven_sq` — rank 0 for `n = 2pq` and `n = 2pq k²`
+- `CongruentNumberTwoPQThreeSeven.not_congruentNumber_two_pq_three_seven` — `2pq` is not a congruent number
+- `CongruentNumberTwoPQThreeSeven.not_congruentNumber_two_pq_three_seven_sq` — `2pq k²` is not a congruent number for `k ≠ 0`
+
 The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
 Credit: Euler's Mules team, Jonathan Stokes.
