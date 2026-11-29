@@ -69,6 +69,18 @@ The main results are:
 - `CongruentNumberSeventeen.not_congruentNumber_17` — 17 is not a congruent number
 - `CongruentNumberSeventeen.not_congruentNumber_17_mul_sq` — \(17k^2\) is not a congruent number for \(k \neq 0\)
 
+
+## `2pq` for distinct primes `p ≡ q ≡ 5 (mod 8)`
+
+[`CongruentNumberTwoPQ.lean`](CongruentNumberTwoPQ.lean) formalises the theorem that if `p` and `q` are distinct primes with `p ≡ q ≡ 5 (mod 8)`, then `2pq` (and every `2pq k²` for `k ≠ 0`) is not a congruent number. Equivalently, `y² = x³ - (2pq k²)² x` has Mordell–Weil rank 0 over `ℚ`. The argument is a 2-descent: when `r` is even every placement dies modulo `4`; when `s` is even, all placements of `p` and `q` but one die by a Legendre-symbol computation (using `(2/ℓ) = -1`, `(-1/ℓ) = 1` and quadratic reciprocity), and the remaining case (`r = α²`, `s = 2pq β²`) produces a strictly smaller solution.
+
+The main results are:
+
+- `CongruentNumberTwoPQ.two_pq_descent` — no integers with `c ≠ 0` make both `a² + 2pq c²` and `a² - 2pq c²` squares
+- `CongruentNumberTwoPQ.rank_cong_two_pq` / `rank_cong_two_pq_sq` — rank 0 for `n = 2pq` and `n = 2pq k²`
+- `CongruentNumberTwoPQ.not_congruentNumber_two_pq` — `2pq` is not a congruent number
+- `CongruentNumberTwoPQ.not_congruentNumber_two_pq_sq` — `2pq k²` is not a congruent number for `k ≠ 0`
+
 The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
 Credit: Euler's Mules team, Jonathan Stokes.
