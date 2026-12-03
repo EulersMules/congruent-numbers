@@ -105,6 +105,36 @@ The main results are:
 - `CongruentNumberTwoPQThreeSeven.not_congruentNumber_two_pq_three_seven` — `2pq` is not a congruent number
 - `CongruentNumberTwoPQThreeSeven.not_congruentNumber_two_pq_three_seven_sq` — `2pq k²` is not a congruent number for `k ≠ 0`
 
+## `pq` for distinct primes `p ≡ 1 (mod 8)`, `q ≡ 3 (mod 8)` with `(q/p) = -1`
+
+[`CongruentNumberPQOneThree.lean`](CongruentNumberPQOneThree.lean) formalises the theorem that if `p ≡ 1` and `q ≡ 3 (mod 8)` are primes with `(q/p) = -1`, then `pq` (and every `pq k²` for `k ≠ 0`) is not a congruent number. Equivalently, `y² = x³ - (pq k²)² x` has Mordell–Weil rank 0 over `ℚ`. This is the case `p ≡ 1, q ≡ 3, (p/q) = -1` in Lagrange's list. The argument is a 2-descent: every placement of `p` and `q` among the factors `r`, `s`, `r-s`, `r+s` dies modulo `8` or by a Legendre-symbol computation at `p` or `q`, except `r = α²`, `s = pq β²`, which produces a strictly smaller solution.
+
+Main results: `pq_one_three_descent`, `rank_cong_pq_one_three` / `rank_cong_pq_one_three_sq`, `not_congruentNumber_pq_one_three`, `not_congruentNumber_pq_one_three_sq`.
+
+## `pq` for primes `p ≡ 5 (mod 8)`, `q ≡ 7 (mod 8)` with `(q/p) = -1`
+
+[`CongruentNumberPQFiveSeven.lean`](CongruentNumberPQFiveSeven.lean) is the analogous theorem for `p ≡ 5`, `q ≡ 7 (mod 8)` with `(q/p) = -1` (Lagrange's case `p ≡ -3, q ≡ -1, (p/q) = -1`).
+
+Main results: `pq_five_seven_descent`, `rank_cong_pq_five_seven` / `rank_cong_pq_five_seven_sq`, `not_congruentNumber_pq_five_seven`, `not_congruentNumber_pq_five_seven_sq`.
+
+## `2pq` for primes `p ≡ 1 (mod 8)`, `q ≡ 5 (mod 8)` with `(q/p) = -1`
+
+[`CongruentNumberTwoPQOneFive.lean`](CongruentNumberTwoPQOneFive.lean) formalises the theorem that if `p ≡ 1` and `q ≡ 5 (mod 8)` are primes with `(q/p) = -1`, then `2pq` (and every `2pq k²` for `k ≠ 0`) is not a congruent number (Lagrange's case `p ≡ 1, q ≡ -3, (p/q) = -1`). Equivalently, `y² = x³ - (2pq k²)² x` has Mordell–Weil rank 0 over `ℚ`.
+
+Main results: `two_pq_one_five_descent`, `rank_cong_two_pq_one_five` / `rank_cong_two_pq_one_five_sq`, `not_congruentNumber_two_pq_one_five`, `not_congruentNumber_two_pq_one_five_sq`.
+
+## Iskra's theorem (1996), three primes
+
+[`CongruentNumberIskraThree.lean`](CongruentNumberIskraThree.lean) formalises the three-prime case of Iskra's theorem: if `p, q, t` are primes `≡ 3 (mod 8)` with `(q/p) = (t/p) = (t/q) = -1`, then `pqt` (and every `pqt k²`, `k ≠ 0`) is not a congruent number.
+
+Main results: `iskra_three_descent`, `rank_cong_iskra_three` / `rank_cong_iskra_three_sq`, `not_congruentNumber_iskra_three`, `not_congruentNumber_iskra_three_sq`.
+
+## Iskra's theorem (1996), general case
+
+[`CongruentNumberIskraGeneral.lean`](CongruentNumberIskraGeneral.lean) formalises Iskra's theorem ([B. Iskra, *Non-congruent numbers with arbitrarily many prime factors congruent to 3 modulo 8*, Proc. Japan Acad. Ser. A 72 (1996), 168–169](https://doi.org/10.3792/pjaa.72.168)): if `p₁, …, p_k` are distinct primes `≡ 3 (mod 8)` with `(pᵢ/pⱼ) = -1` for `i < j`, then `p₁ ⋯ p_k` (and every `p₁ ⋯ p_k m²`, `m ≠ 0`) is not a congruent number. Let `ℓ` be the first prime in the list that does not divide the `s`-factor of the descent; every other prime in `A`, `C`, `D` comes after `ℓ` and is therefore a square modulo `ℓ`, and one of two linear relations among the four squares is impossible modulo `ℓ`.
+
+Main results: `iskra_descent`, `rank_cong_iskra`, `not_congruentNumber_iskra`, `not_congruentNumber_iskra_sq`.
+
 The proofs use no `sorry` and no `native_decide`. They depend only on the standard Lean axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
 Credit: Euler's Mules team, Jonathan Stokes.
